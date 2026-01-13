@@ -1,0 +1,80 @@
+@import url('https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600&family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --font-sans: 'Outfit', sans-serif;
+  --font-serif: 'Playfair Display', serif;
+
+  /* Clean Minimal Palette */
+  --background: 0 0% 100%;
+  --foreground: 220 10% 10%;
+  
+  /* Primary - Deep Charcoal/Black */
+  --primary: 220 10% 10%;
+  --primary-foreground: 0 0% 100%;
+  
+  /* Secondary - Soft Beige/Gray */
+  --secondary: 40 20% 97%;
+  --secondary-foreground: 220 10% 10%;
+  
+  /* Muted - Cool Grays */
+  --muted: 220 10% 96%;
+  --muted-foreground: 220 10% 45%;
+  
+  /* Accent - Subtle Clay/Terracotta */
+  --accent: 25 30% 95%;
+  --accent-foreground: 25 40% 30%;
+  
+  --destructive: 0 84% 60%;
+  --destructive-foreground: 0 0% 98%;
+  
+  --border: 220 10% 90%;
+  --input: 220 10% 90%;
+  --ring: 220 10% 10%;
+  
+  --radius: 0.5rem;
+}
+
+@layer base {
+  body {
+    @apply bg-background text-foreground antialiased;
+    font-family: var(--font-sans);
+  }
+  
+  h1, h2, h3, h4, h5, h6 {
+    font-family: var(--font-serif);
+    @apply tracking-tight;
+  }
+}
+
+/* Smooth Transitions */
+.page-transition-enter {
+  opacity: 0;
+  transform: translateY(10px);
+}
+.page-transition-enter-active {
+  opacity: 1;
+  transform: translateY(0);
+  transition: opacity 300ms, transform 300ms;
+}
+.page-transition-exit {
+  opacity: 1;
+}
+.page-transition-exit-active {
+  opacity: 0;
+  transition: opacity 200ms;
+}
+
+/* Custom Scrollbar */
+::-webkit-scrollbar {
+  width: 8px;
+}
+::-webkit-scrollbar-track {
+  @apply bg-transparent;
+}
+::-webkit-scrollbar-thumb {
+  @apply bg-muted-foreground/20 rounded-full hover:bg-muted-foreground/30 transition-colors;
+}
